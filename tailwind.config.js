@@ -1,0 +1,112 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,jsx,ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        sage: {
+          50:  "#f0f7f2",
+          100: "#d4ead9",
+          200: "#a8d5b3",
+          300: "#7bbf8d",
+          400: "#4ea968",
+          500: "#2d7a4f",
+          600: "#236040",
+          700: "#1a4830",
+          800: "#103020",
+          900: "#071810",
+        },
+        blush: {
+          50:  "#fef0f3",
+          100: "#fbd5de",
+          200: "#f7a8bc",
+          300: "#f27b9a",
+          400: "#e84e78",
+          500: "#c03060",
+          600: "#99234a",
+          700: "#721836",
+          800: "#4c0e22",
+          900: "#26070f",
+        },
+        sky: {
+          50:  "#eaf4fb",
+          100: "#c5e2f5",
+          200: "#8ec5eb",
+          300: "#57a8e0",
+          400: "#2089d4",
+          500: "#1a6daa",
+          600: "#135487",
+          700: "#0d3d63",
+          800: "#072840",
+          900: "#03131f",
+        },
+        honey: {
+          50:  "#fffbeb",
+          100: "#fef3c7",
+          200: "#fde68a",
+          300: "#fcd34d",
+          400: "#fbbf24",
+          500: "#d97706",
+          600: "#b45309",
+          700: "#92400e",
+          800: "#6b2d06",
+          900: "#451a03",
+        },
+        cream: {
+          50:  "#fdfcf8",
+          100: "#f9f6ed",
+          200: "#f3eddc",
+          300: "#ede3c8",
+          400: "#e5d7b0",
+          500: "#d4c090",
+        },
+      },
+      fontFamily: {
+        sans:    ["Nunito", "ui-rounded", "sans-serif"],
+        display: ["Nunito", "ui-rounded", "sans-serif"],
+      },
+      borderRadius: {
+        "xl":  "1rem",
+        "2xl": "1.25rem",
+        "3xl": "1.5rem",
+        "4xl": "2rem",
+        "5xl": "3rem",
+      },
+      boxShadow: {
+        soft: "0 2px 16px 0 rgba(45, 122, 79, 0.08)",
+        card: "0 4px 24px 0 rgba(0, 0, 0, 0.06)",
+        glow: "0 0 20px 0 rgba(45, 122, 79, 0.20)",
+      },
+      keyframes: {
+        "fade-in-up": {
+          "0%":   { opacity: "0", transform: "translateY(16px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "pulse-gentle": {
+          "0%, 100%": { opacity: "1" },
+          "50%":      { opacity: "0.7" },
+        },
+        "badge-pop": {
+          "0%":   { transform: "scale(0.8)", opacity: "0" },
+          "70%":  { transform: "scale(1.1)" },
+          "100%": { transform: "scale(1)",  opacity: "1" },
+        },
+      },
+      animation: {
+        "fade-in-up":   "fade-in-up 0.5s ease-out both",
+        "pulse-gentle": "pulse-gentle 2s ease-in-out infinite",
+        "badge-pop":    "badge-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both",
+      },
+      spacing: {
+        "18": "4.5rem",
+        "22": "5.5rem",
+        "88": "22rem",
+        "92": "23rem",
+      },
+    },
+  },
+  plugins: [],
+}
