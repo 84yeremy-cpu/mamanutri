@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import {
   Leaf, Menu, X, Home, Calculator, BookOpen,
-  Users, Stethoscope, Trophy, ChevronRight,
+  Users, Stethoscope, Trophy, ChevronRight, LogOut,
 } from 'lucide-react'
 import { useUser } from '@/context/UserContext'
 
@@ -16,7 +16,7 @@ const NAV_LINKS = [
 ]
 
 export default function Navbar() {
-  const { user } = useUser()
+  const { user, signOut } = useUser()
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -25,6 +25,8 @@ export default function Navbar() {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [mobileOpen])
+
+  if (!user) return null
 
   return (
     <>
@@ -42,13 +44,11 @@ export default function Navbar() {
 
           <div className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map(({ to, label }) => (
-              <NavLink
-                key={to} to={to} end={to === '/'}
+              <NavLink key={to} to={to} end={to === '/'}
                 className={({ isActive }) =>
                   `px-3 py-1.5 rounded-lg text-sm font-semibold transition-all duration-200
                    ${isActive ? 'bg-sage-50 text-sage-600' : 'text-gray-500 hover:text-sage-600 hover:bg-sage-50'}`
-                }
-              >
+                }>
                 {label}
               </NavLink>
             ))}
@@ -61,7 +61,7 @@ export default function Navbar() {
             </div>
             <div className="hidden md:flex items-center gap-1 xp-badge">
               <Trophy size={11} />
-              <span>{user.xpPoints.toLocaleString()} XP</span>
+              <span>{user.xpPoints?.toLocaleString()} XP</span>
             </div>
             <NavLink to="/dashboard">
               <div className="w-8 h-8 rounded-full bg-sage-100 border-2 border-sage-300 flex items-center justify-center text-xs font-extrabold text-sage-600">
@@ -71,7 +71,6 @@ export default function Navbar() {
             <button
               className="md:hidden w-9 h-9 flex items-center justify-center rounded-xl text-sage-600 hover:bg-sage-50 transition-colors"
               onClick={() => setMobileOpen(prev => !prev)}
-              aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -103,20 +102,18 @@ export default function Navbar() {
         <div className="mx-5 mt-4 flex items-center justify-between bg-honey-50 border border-honey-200 rounded-xl px-4 py-2.5">
           <div>
             <p className="text-xs text-honey-600 font-semibold">Nivel {user.level} · {user.levelName}</p>
-            <p className="text-xl font-extrabold text-honey-600">{user.xpPoints.toLocaleString()} XP</p>
+            <p className="text-xl font-extrabold text-honey-600">{user.xpPoints?.toLocaleString()} XP</p>
           </div>
           <Trophy size={28} className="text-honey-400" />
         </div>
 
         <nav className="flex-1 overflow-y-auto py-4 px-3">
           {NAV_LINKS.map(({ to, label, Icon }) => (
-            <NavLink
-              key={to} to={to} end={to === '/'}
+            <NavLink key={to} to={to} end={to === '/'}
               className={({ isActive }) =>
                 `flex items-center justify-between px-4 py-3 rounded-xl mb-1 font-semibold text-sm transition-all
                  ${isActive ? 'bg-sage-50 text-sage-600 border border-sage-200' : 'text-gray-600 hover:bg-gray-50'}`
-              }
-            >
+              }>
               <div className="flex items-center gap-3">
                 <Icon size={18} className="shrink-0" />
                 {label}
@@ -127,9 +124,11 @@ export default function Navbar() {
         </nav>
 
         <div className="px-5 py-4 border-t border-sage-100">
-          <p className="text-xs text-center text-gray-400">
-            Los cálculos son orientativos.<br />Consulta siempre con tu médico.
-          </p>
+          <button onClick={signOut}
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-blush-500 hover:bg-blush-50 transition-colors border border-blush-200">
+            <LogOut size={16} />
+            Cerrar sesión
+          </button>
         </div>
       </div>
     </>

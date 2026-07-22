@@ -39,28 +39,28 @@ export default function useAchievements() {
   const { user } = useUser()
 
   const levelInfo = useMemo(
-    () => calculateLevel(user.xpPoints),
-    [user.xpPoints]
-  )
+  () => calculateLevel(user?.xpPoints ?? 0),
+  [user?.xpPoints]
+)
 
   const achievements = useMemo(() => {
-    return ACHIEVEMENTS.map(ach => ({
-      ...ach,
-      unlocked: user.achievements.includes(ach.id),
-    }))
-  }, [user.achievements])
+  return ACHIEVEMENTS.map(ach => ({
+    ...ach,
+    unlocked: (user?.achievements ?? []).includes(ach.id),
+  }))
+}, [user?.achievements])
 
   const unlockedAchievements = achievements.filter(a => a.unlocked)
   const lockedAchievements   = achievements.filter(a => !a.unlocked)
 
   const stats = useMemo(() => ({
-    totalAchievements:  ACHIEVEMENTS.length,
-    unlockedCount:      unlockedAchievements.length,
-    completionPercent:  Math.round((unlockedAchievements.length / ACHIEVEMENTS.length) * 100),
-    pregnancyProgress:  Math.round((user.weekOfPregnancy / 40) * 100),
-    calorieProgress:    Math.min(Math.round((user.dailyCaloriesConsumed / user.dailyCalorieGoal) * 100), 100),
-    waterProgress:      Math.round((user.waterGlasses / 8) * 100),
-  }), [user, unlockedAchievements.length])
+  totalAchievements:  ACHIEVEMENTS.length,
+  unlockedCount:      unlockedAchievements.length,
+  completionPercent:  Math.round((unlockedAchievements.length / ACHIEVEMENTS.length) * 100),
+  pregnancyProgress:  Math.round(((user?.weekOfPregnancy ?? 0) / 40) * 100),
+  calorieProgress:    Math.min(Math.round(((user?.dailyCaloriesConsumed ?? 0) / (user?.dailyCalorieGoal ?? 2200)) * 100), 100),
+  waterProgress:      Math.round(((user?.waterGlasses ?? 0) / 8) * 100),
+}), [user, unlockedAchievements.length])
 
   return { levelInfo, achievements, unlockedAchievements, lockedAchievements, stats }
 }

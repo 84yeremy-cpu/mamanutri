@@ -32,8 +32,8 @@ function AchievementBadge({ achievement }) {
 export default function Dashboard() {
   const { user, logWater } = useUser()
   const { levelInfo, achievements, stats } = useAchievements()
-  const waterGlasses = Array.from({ length: 8 }, (_, i) => i < user.waterGlasses)
-
+  const waterGlasses = Array.from({ length: 8 }, (_, i) => i < (user?.waterGlasses ?? 0))
+  if (!user) return <div className="page-container py-6 text-center"><p className="text-sage-500 font-semibold mt-20">🌿 Cargando tu perfil...</p></div>
   return (
     <div className="page-container py-6 space-y-5 section-enter">
       <div>
